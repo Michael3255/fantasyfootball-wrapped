@@ -1,4 +1,5 @@
 import { motion } from 'motion/react'
+import { useRef } from 'react'
 import type { HealthStatus } from './useHealth.ts'
 import './TitleCard.css'
 
@@ -17,8 +18,15 @@ type TitleCardProps = {
 }
 
 export function TitleCard({ status, onRetry }: TitleCardProps) {
+  const messageRef = useRef<HTMLParagraphElement>(null)
   const isConnected = status === 'connected'
   const panelPosition = { x: isConnected ? '0%' : '-110%' }
+
+  function handleRetry() {
+    // The button is about to disappear, so keep keyboard focus next to it.
+    messageRef.current?.focus()
+    onRetry()
+  }
 
   return (
     <main className="title-card" data-status={status}>
@@ -52,9 +60,11 @@ export function TitleCard({ status, onRetry }: TitleCardProps) {
       </h1>
 
       <div className="status">
-        <p role="status">{messages[status]}</p>
+        <p ref={messageRef} role="status" tabIndex={-1}>
+          {messages[status]}
+        </p>
         {status === 'failed' && (
-          <button type="button" onClick={onRetry}>
+          <button type="button" onClick={handleRetry}>
             Try again
           </button>
         )}

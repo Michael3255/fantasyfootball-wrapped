@@ -38,7 +38,7 @@
 
 .title {
   margin: 0;
-  font-size: clamp(4rem, 21vw, 24rem);
+  font-size: clamp(4rem, min(21vw, 36svh), 24rem);
   font-style: italic;
   font-stretch: 62%;
   font-weight: 900;
@@ -69,6 +69,10 @@
 .status p {
   max-width: 36ch;
   margin: 0;
+}
+
+.status p:focus {
+  outline: none;
 }
 
 .status button {

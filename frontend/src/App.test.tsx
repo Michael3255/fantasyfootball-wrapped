@@ -41,14 +41,36 @@ test.each([
   expect(screen.getByRole('status').textContent).toMatch(/didn’t answer/)
 })
 
+test('stops waiting when the backend takes too long', async () => {
+  const timeout = new AbortController()
+  vi.spyOn(AbortSignal, 'timeout').mockReturnValue(timeout.signal)
+  stubFetch().mockImplementation(
+    (_url, options) =>
+      new Promise((_resolve, reject) => {
+        options?.signal?.addEventListener('abort', () => reject(new Error('Timed out')))
+      }),
+  )
+  render(<App />)
+
+  timeout.abort()
+
+  await screen.findByRole('button', { name: 'Try again' })
+})
+
 test('connects after trying again', async () => {
+  const secondAnswer = Promise.withResolvers<Response>()
   stubFetch()
     .mockRejectedValueOnce(new TypeError('Failed to fetch'))
-    .mockResolvedValueOnce(Response.json({ status: 'ok' }))
+    .mockReturnValueOnce(secondAnswer.promise)
   render(<App />)
 
   await userEvent.click(await screen.findByRole('button', { name: 'Try again' }))
 
+  const message = screen.getByRole('status')
+  expect(message.textContent).toMatch(/connecting/i)
+  expect(document.activeElement).toBe(message)
+
+  secondAnswer.resolve(Response.json({ status: 'ok' }))
   await screen.findByText('Backend connected')
   expect(screen.queryByRole('button')).toBeNull()
 })

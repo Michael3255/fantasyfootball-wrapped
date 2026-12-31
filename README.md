@@ -34,7 +34,7 @@ Then open <http://localhost:8000/api/health/>. It should answer `{"status":"ok"}
 
 ## Run the frontend
 
-You need [Node.js](https://nodejs.org/) 24 or 26. Keep the backend running and open a second terminal:
+You need [Node.js](https://nodejs.org/) 24.15 or newer, or 26. Keep the backend running and open a second terminal:
 
 ```sh
 cd frontend
