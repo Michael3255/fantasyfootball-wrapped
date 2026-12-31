@@ -2,7 +2,7 @@
 
 An animated, swipeable recap of an ESPN fantasy football season.
 
-> **Status:** early setup. There is no app to run yet.
+> **Status:** early setup. The backend runs and answers a health check. There is no recap to see yet.
 
 ## Planned stack
 
@@ -15,7 +15,29 @@ The backend will fetch a season from ESPN, work out the stats and send the front
 
 | Path | What it holds |
 | --- | --- |
-| `backend/` | The Django API (coming next) |
-| `frontend/` | The React app (coming after the backend) |
+| `backend/` | The Django API |
+| `frontend/` | The React app (coming next) |
 | `docs/decisions.md` | Why the project is built the way it is |
 | `CONTRIBUTING.md` | How a change goes from idea to `main` |
+
+## Run the backend
+
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/), which installs the right Python version and packages for you.
+
+```sh
+cd backend
+cp .env.example .env
+uv run --env-file .env manage.py runserver
+```
+
+Then open <http://localhost:8000/api/health/>. It should answer `{"status":"ok"}`.
+
+## Check the backend
+
+Run these from `backend/`. GitHub runs the same checks on every pull request.
+
+```sh
+uv run ruff check .
+uv run ruff format --check .
+uv run pytest
+```
