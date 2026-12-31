@@ -1,4 +1,5 @@
 .player {
+  position: relative;
   display: grid;
   place-items: center;
   min-height: 100%;
@@ -261,7 +262,40 @@
   pointer-events: none;
 }
 
-@media (min-width: 60rem) {
+/* On the same line as the deck's buttons, in the corner across from them. */
+.player-save {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+}
+
+.player-save p {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+.player-save button {
+  min-height: 3rem;
+  /* Narrower on a small phone, to stay clear of the deck's buttons. */
+  padding: 0 clamp(0.5rem, 3vw, 1.25rem);
+  border: 0;
+  color: var(--ink);
+  background: var(--blaze);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.player-save button:hover {
+  background: var(--chalk);
+}
+
+.player-save button:focus-visible {
+  outline: 3px solid var(--chalk);
+  outline-offset: 3px;
+}
+
+@media (min-width: 60rem) and (orientation: landscape) {
   /* Wide enough for the buttons to sit beside the card instead of under it. */
   .player {
     padding-block: 3rem;
@@ -276,6 +310,12 @@
 @media (orientation: landscape) and (max-height: 32rem) {
   .player {
     padding: 1.25rem 11.5rem 1.25rem 1.25rem;
+  }
+
+  .player-save {
+    right: 1rem;
+    bottom: 5rem;
+    left: auto;
   }
 
   .player-stage {

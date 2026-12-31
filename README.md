@@ -2,7 +2,7 @@
 
 An animated, swipeable recap of an ESPN fantasy football season.
 
-> **Status:** the whole recap works, with real numbers from a downloaded season. The finishing touches are on the way.
+> **Status:** the whole recap works, with real numbers from a downloaded season.
 
 ## Stack
 

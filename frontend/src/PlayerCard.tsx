@@ -6,7 +6,8 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react'
-import { useEffect, useRef, type CSSProperties, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { drawCardImage } from './cardImage.ts'
 import type { PlayerCard as PlayerCardData } from './recap.ts'
 import './PlayerCard.css'
 
@@ -128,7 +129,36 @@ export function PlayerCard({ card, isActive }: PlayerCardProps) {
           />
         </motion.div>
       </div>
+      <SaveButton card={card} />
     </article>
+  )
+}
+
+function SaveButton({ card }: { card: PlayerCardData }) {
+  const [hasFailed, setHasFailed] = useState(false)
+
+  async function handleSave() {
+    setHasFailed(false)
+    try {
+      const url = URL.createObjectURL(await drawCardImage(card))
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `league-wrapped-${card.season}.png`
+      link.click()
+      // Some browsers start the download a moment after the click.
+      setTimeout(() => URL.revokeObjectURL(url), 10_000)
+    } catch {
+      setHasFailed(true)
+    }
+  }
+
+  return (
+    <div className="player-save">
+      <p role="status">{hasFailed && 'That didn’t work. Try again?'}</p>
+      <button type="button" onClick={handleSave}>
+        Save as image
+      </button>
+    </div>
   )
 }
 

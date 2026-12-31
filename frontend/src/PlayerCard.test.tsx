@@ -1,7 +1,11 @@
 import { cleanup, render, screen } from '@testing-library/react'
-import { afterEach, expect, test } from 'vitest'
+import userEvent from '@testing-library/user-event'
+import { afterEach, expect, test, vi } from 'vitest'
 import { PlayerCard } from './PlayerCard.tsx'
 import type { PlayerCard as PlayerCardData } from './recap.ts'
+
+const drawCardImage = vi.hoisted(() => vi.fn<(card: PlayerCardData) => Promise<Blob>>())
+vi.mock('./cardImage.ts', () => ({ drawCardImage }))
 
 afterEach(cleanup)
 
@@ -43,4 +47,31 @@ test('hides the decoration from screen readers', () => {
 
   expect(container.querySelector('.player-foil')?.getAttribute('aria-hidden')).toBe('true')
   expect(container.querySelector('.player-glare')?.getAttribute('aria-hidden')).toBe('true')
+})
+
+test('saves the card as an image', async () => {
+  drawCardImage.mockResolvedValue(new Blob())
+  vi.stubGlobal('URL', { createObjectURL: () => 'blob:test', revokeObjectURL: () => {} })
+  const saved: string[] = []
+  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+    this: HTMLAnchorElement,
+  ) {
+    saved.push(this.download)
+  })
+  render(<PlayerCard card={testCard} isActive />)
+
+  await userEvent.click(screen.getByRole('button', { name: 'Save as image' }))
+
+  expect(drawCardImage).toHaveBeenCalledWith(testCard)
+  expect(saved).toEqual(['league-wrapped-2026.png'])
+})
+
+test('says so when the image could not be made', async () => {
+  drawCardImage.mockRejectedValue(new Error('No image'))
+  render(<PlayerCard card={testCard} isActive />)
+
+  await userEvent.click(screen.getByRole('button', { name: 'Save as image' }))
+
+  await screen.findByText(/didn’t work/)
+  screen.getByRole('button', { name: 'Save as image' })
 })

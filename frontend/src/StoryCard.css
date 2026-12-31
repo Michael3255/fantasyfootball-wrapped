@@ -23,6 +23,8 @@
 }
 
 .beat {
+  /* Holds the hidden text for screen readers in place. */
+  position: relative;
   /* Smaller type gets longer lines, so the block keeps its width. */
   max-width: calc(22ch / var(--scale));
   margin: 0;
@@ -30,9 +32,26 @@
 
 .beat-figure {
   max-width: none;
-  font-size: 1.7em;
+  /* As big as fits on one line. A letter is about half as wide as it is tall. */
+  font-size: min(2.6em, 88vw / (var(--letters) * 0.48));
   line-height: 0.85;
   letter-spacing: -0.03em;
+  transform-origin: 0 100%;
+}
+
+.count {
+  position: relative;
+  display: inline-block;
+}
+
+.count-space {
+  visibility: hidden;
+}
+
+.count-number {
+  position: absolute;
+  right: 0;
+  bottom: 0;
 }
 
 .facts {

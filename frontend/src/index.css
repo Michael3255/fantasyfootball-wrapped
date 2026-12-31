@@ -2,6 +2,9 @@
   --ink: #17120f;
   --chalk: #fff3e4;
   --blaze: #ff5a1f;
+  --turf: #0b5d43;
+  --flag: #ffc83d;
+  --ice: #a9e8dc;
 
   font-family: 'Archivo Variable', system-ui, sans-serif;
   color: var(--chalk);
