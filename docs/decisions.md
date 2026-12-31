@@ -2,6 +2,11 @@
 
 Each entry says what was chosen, why, and what it costs. Newest first.
 
+## 2026-12-31: Write the frontend in TypeScript
+
+- **Why:** TypeScript is JavaScript with type checks, so a misspelled field or a missing value shows up before the app runs.
+- **Cost:** the shape of the backend's data has to be described in code.
+
 ## 2026-12-31: Use Django 5.2 instead of 6.1
 
 - **Why:** 5.2 is a long-term support release, with security fixes until April 2028. Support for 6.1 ends in December 2027.
