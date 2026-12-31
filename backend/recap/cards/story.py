@@ -1,5 +1,7 @@
 """The shape of a story card, and wording that several cards share."""
 
+from recap.lineups import DEFENSE
+
 ORDINAL_WORDS = [
     "first",
     "second",
@@ -13,6 +15,21 @@ ORDINAL_WORDS = [
     "tenth",
     "eleventh",
     "twelfth",
+]
+NUMBER_WORDS = [
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
 ]
 
 
@@ -51,3 +68,32 @@ def ordinal(number):
     if number % 100 in (11, 12, 13):
         return f"{number}th"
     return f"{number}{ {1: 'st', 2: 'nd', 3: 'rd'}.get(number % 10, 'th') }"
+
+
+def number_word(number):
+    """Whole numbers up to twelve in words, anything else in digits."""
+    if number in range(len(NUMBER_WORDS)):
+        return NUMBER_WORDS[int(number)]
+    return points_text(number)
+
+
+def points_text(points):
+    """As few decimals as needed: 10, 7.5 or 0.25."""
+    return f"{points:.2f}".rstrip("0").rstrip(".")
+
+
+def points_scored(points):
+    """With the word, so one point isn't "1 points"."""
+    amount = points_text(points)
+    return f"{amount} point" if amount == "1" else f"{amount} points"
+
+
+def score_text(points, other_points):
+    return f"{points:.2f}–{other_points:.2f}"
+
+
+def display_name(player):
+    """ESPN calls a defense "Bears D/ST"."""
+    if player.position == DEFENSE:
+        return f"the {player.name.removesuffix(' D/ST')} defense"
+    return player.name
