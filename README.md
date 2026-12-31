@@ -18,6 +18,7 @@ The plan is for the backend to fetch a season from ESPN, work out the stats, the
 | `backend/` | The Django API |
 | `frontend/` | The React app |
 | `docs/decisions.md` | Why the project is built the way it is |
+| `docs/espn-data.md` | How to download your season from ESPN |
 | `CONTRIBUTING.md` | How a change goes from idea to `main` |
 
 ## Run the backend

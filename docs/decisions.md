@@ -12,6 +12,12 @@ Each entry says what was chosen, why, and what it costs. Newest first.
 - **Why:** 5.2 is a long-term support release, with security fixes until April 2028. Support for 6.1 ends in December 2027.
 - **Cost:** no access to features added in 6.0 and 6.1.
 
+## 2026-12-31: Save ESPN's answers in a file
+
+- **Why:** the login cookies stay on one computer, the stats can be reworked without asking ESPN again, and the recap keeps working if ESPN changes its feed.
+- **One change:** member IDs are replaced, because ESPN uses the `SWID` cookie as a person's ID.
+- **Cost:** the file has to be downloaded again to pick up new scores.
+
 ## 2026-12-31: Leave out Django's login system
 
 - **Why:** the API has no user accounts, so it needs fewer packages and settings.
