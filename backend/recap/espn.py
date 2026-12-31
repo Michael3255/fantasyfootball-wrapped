@@ -37,6 +37,7 @@ opener = build_opener(NoRedirects)
 class EspnLeague:
     def __init__(self, league_id, season, espn_s2, swid):
         self.url = LEAGUE_URL.format(season=season, league_id=league_id)
+        self.swid = swid
         self.cookies = f"espn_s2={espn_s2}; SWID={swid}"
 
     def get(self, views, week=None, filters=None):
@@ -97,6 +98,7 @@ def download_season(espn, on_week=lambda week: None):
             raise EspnError("ESPN returned no teams or matchups for that season.")
         if last_week < 1:
             raise EspnError("That season hasn't started yet.")
+        my_team_id = find_my_team(league["teams"], espn.swid)
 
         weeks = []
         for week in range(1, last_week + 1):
@@ -104,7 +106,16 @@ def download_season(espn, on_week=lambda week: None):
             weeks.append(download_week(espn, week, period_of_week[week]))
     except (KeyError, TypeError, ValueError, AttributeError) as error:
         raise EspnError(f"ESPN's answer has changed shape: {error!r}") from error
-    return hide_member_ids({"league": league, "weeks": weeks})
+    return hide_member_ids({"my_team_id": my_team_id, "league": league, "weeks": weeks})
+
+
+def find_my_team(teams, swid):
+    """The SWID cookie is also the owner's ID, so it says whose recap this is."""
+    for team in teams:
+        owners = team.get("owners") or []
+        if swid.upper() in (owner.upper() for owner in owners):
+            return team["id"]
+    raise EspnError("The ESPN account in your settings doesn't own a team here.")
 
 
 def hide_member_ids(answers):

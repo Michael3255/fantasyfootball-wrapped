@@ -1,0 +1,17 @@
+"""The recap's cards, in the order they are swiped.
+
+Each function takes the season and returns one card, or None when its joke
+wouldn't be true for this season.
+"""
+
+from recap.cards import opening
+
+CARDS = [
+    opening.behavior,
+    opening.best_offense,
+]
+
+
+def build_cards(season):
+    cards = (build(season) for build in CARDS)
+    return [card for card in cards if card is not None]

@@ -2,6 +2,11 @@
 
 Each entry says what was chosen, why, and what it costs. Newest first.
 
+## 2026-12-31: Write the cards in the backend
+
+- **Why:** each joke depends on a stat, so one function checks that it's true and fills in the names and numbers. A card whose joke isn't true for a season is left out. The code can be public without containing anyone's league.
+- **Cost:** changing the wording of a card means changing Python, not the page.
+
 ## 2026-12-31: Write the frontend in TypeScript
 
 - **Why:** TypeScript is JavaScript with type checks, so a misspelled field or a missing value shows up before the app runs.

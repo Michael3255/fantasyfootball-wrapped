@@ -41,5 +41,6 @@ If matchups are still being played, the command says so. Run it again after the 
 | --- | --- |
 | ESPN refused the login | The cookies are wrong or expired. Sign in again and copy new ones. |
 | A setting doesn't look right | Copy only the **Value**, not the cookie's name. |
+| The ESPN account doesn't own a team here | Use the cookies of the person whose recap this is. |
 | ESPN has no such league | Check the league ID and season. |
 | ESPN's answer has changed shape | ESPN changed its unofficial data feed, so the code needs an update. |

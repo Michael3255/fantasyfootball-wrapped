@@ -1,0 +1,83 @@
+.deck {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.deck-track {
+  display: flex;
+  height: 100%;
+  /* The browser scrolls a tall card up and down. Sideways belongs to the deck. */
+  touch-action: pan-y;
+}
+
+.deck-card {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden auto;
+  color: var(--chalk);
+  background: var(--ink);
+  user-select: none;
+}
+
+/* The card fills the screen, so a focus outline would only frame the window. */
+.deck-card:focus {
+  outline: none;
+}
+
+.deck-card[data-tone='1'] {
+  color: var(--ink);
+  background: var(--chalk);
+}
+
+.deck-card[data-tone='2'] {
+  color: var(--ink);
+  background: var(--blaze);
+}
+
+.deck-nav {
+  position: absolute;
+  z-index: 1;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  color: var(--chalk);
+  background: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.deck-nav p {
+  min-width: 3.5rem;
+  margin: 0;
+  text-align: center;
+}
+
+.deck-nav button {
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.deck-nav button:hover {
+  color: var(--ink);
+  background: var(--chalk);
+}
+
+.deck-nav button[aria-disabled='true'] {
+  color: #8d837b;
+  background: none;
+  cursor: default;
+}
+
+.deck-nav button:focus-visible {
+  outline: 3px solid var(--blaze);
+  outline-offset: -3px;
+}

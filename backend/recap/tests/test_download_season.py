@@ -107,6 +107,7 @@ def test_saves_every_week_and_prints_records(fake_espn, tmp_path):
         (tmp_path / "data" / "espn-2026.json").read_text(encoding="utf-8")
     )
     assert [week["week"] for week in saved["weeks"]] == [1, 2, 3]
+    assert saved["my_team_id"] == 1
     assert saved["league"]["schedule"] == LEAGUE["schedule"]
     assert "Team A: 2-0-0, 201.50 points" in output
     assert "no winner yet" not in output
@@ -196,7 +197,7 @@ def test_stops_when_any_lineup_is_missing(fake_espn, tmp_path):
     "change",
     [
         {"status": None},
-        {"teams": [{"id": 1, "name": "Team A", "record": None}]},
+        {"teams": [{"id": 1, "name": "Team A", "owners": [SWID], "record": None}]},
         {"schedule": [None]},
     ],
 )
@@ -228,6 +229,13 @@ def test_bad_setting_is_named_but_not_repeated(
         run(tmp_path)
     assert "secret" not in str(error.value)
     assert fake_espn.requests == []
+
+
+def test_stops_when_the_account_owns_no_team(fake_espn, tmp_path):
+    fake_espn.league["teams"][0]["owners"] = None
+
+    with pytest.raises(CommandError, match="doesn't own a team"):
+        run(tmp_path)
 
 
 def test_accepts_quotes_around_a_cookie(fake_espn, tmp_path):
