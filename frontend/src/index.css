@@ -1,0 +1,19 @@
+:root {
+  --ink: #17120f;
+  --chalk: #fff3e4;
+  --blaze: #ff5a1f;
+
+  font-family: 'Archivo Variable', system-ui, sans-serif;
+  color: var(--chalk);
+  background: var(--ink);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
