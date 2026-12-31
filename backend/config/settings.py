@@ -11,7 +11,9 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "").lower() == "true"
 
 # With DEBUG on, Django also accepts localhost.
 ALLOWED_HOSTS = [
-    host for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",") if host
+    host.strip()
+    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",")
+    if host.strip()
 ]
 
 INSTALLED_APPS = [
