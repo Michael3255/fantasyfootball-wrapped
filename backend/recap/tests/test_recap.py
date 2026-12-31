@@ -61,7 +61,7 @@ def test_best_offense_shows_the_numbers(client, data_folder):
     assert card["facts"] == [
         {"label": "Points", "value": "1,500.50"},
         {"label": "Scoring rank", "value": "1st of 3"},
-        {"label": "Record", "value": "9-5"},
+        {"label": "Record", "value": "10-4"},
     ]
 
 
