@@ -1,5 +1,5 @@
 import { animate, motion, useMotionValue, useReducedMotion, type PanInfo } from 'motion/react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import './Deck.css'
 
@@ -8,6 +8,9 @@ const snap = { type: 'spring', stiffness: 320, damping: 36 } as const
 /** How far, as a share of the screen, or how fast a drag must go to change cards. */
 const MIN_DISTANCE = 0.25
 const MIN_SPEED = 500
+
+/** How many background colors there are in Deck.css. Neighbors never match. */
+const TONES = 6
 
 type DeckProps = {
   /** Each card is told whether it is the one on screen. */
@@ -18,6 +21,7 @@ export function Deck({ children: cards }: DeckProps) {
   const viewportRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const isDragging = useRef(false)
+  const wasDragged = useRef(false)
   const x = useMotionValue(0)
   const reduceMotion = useReducedMotion()
   const [index, setIndex] = useState(0)
@@ -78,6 +82,12 @@ export function Deck({ children: cards }: DeckProps) {
     goToAndFocus(isSideways && (isFast || isFar) ? index - Math.sign(offset.x) : index)
   }
 
+  /** Letting go of a drag over a button also counts as a click, but isn't meant as one. */
+  function handleClick(event: MouseEvent) {
+    // Pressing a button with the keyboard has no click count.
+    if (wasDragged.current && event.detail > 0) event.stopPropagation()
+  }
+
   return (
     <main className="deck" ref={viewportRef}>
       {/* The buttons come first, so the card is the next thing a screen reader reaches. */}
@@ -110,14 +120,19 @@ export function Deck({ children: cards }: DeckProps) {
         dragMomentum={false}
         onDragStart={() => {
           isDragging.current = true
+          wasDragged.current = true
         }}
+        onPointerDownCapture={() => {
+          wasDragged.current = false
+        }}
+        onClickCapture={handleClick}
         onDragEnd={handleDragEnd}
       >
         {cards.map((renderCard, position) => (
           <div
             className="deck-card"
             key={position}
-            data-tone={position % 3}
+            data-tone={position % TONES}
             tabIndex={-1}
             inert={position !== index}
           >

@@ -36,6 +36,26 @@
   background: var(--blaze);
 }
 
+.deck-card[data-tone='3'] {
+  background: var(--turf);
+}
+
+.deck-card[data-tone='4'] {
+  color: var(--ink);
+  background: var(--flag);
+}
+
+.deck-card[data-tone='5'] {
+  color: var(--ink);
+  background: var(--ice);
+}
+
+/* The foil shines most in the dark. */
+.deck-card:has(.player) {
+  color: var(--chalk);
+  background: var(--ink);
+}
+
 .deck-nav {
   position: absolute;
   z-index: 1;
