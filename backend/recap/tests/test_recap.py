@@ -34,7 +34,11 @@ def test_sends_the_cards_in_order(client, data_folder):
     recap = client.get("/api/recap/").json()
 
     assert recap["season"] == 2026
-    assert [card["id"] for card in recap["cards"]] == ["behavior", "best-offense"]
+    assert [card["id"] for card in recap["cards"]] == [
+        "behavior",
+        "best-offense",
+        "player-card",
+    ]
 
 
 def test_behavior_counts_pickups_and_trades(client, data_folder):

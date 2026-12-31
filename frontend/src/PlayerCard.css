@@ -1,0 +1,315 @@
+.player {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  /* The bottom space keeps the card clear of the deck's buttons. */
+  padding: 1.25rem 1.25rem 5.5rem;
+  overflow: hidden;
+}
+
+.player-stage {
+  /* As big as fits: limited by the width, or by the height at 5 to 7. */
+  width: min(100%, (100svh - 6.75rem) * 5 / 7);
+  /* Below this the smallest text wouldn't fit, so the screen scrolls instead. */
+  min-width: min(100%, 17rem);
+  container-type: inline-size;
+}
+
+.player-card {
+  /* Everything on the card is sized in this unit, a share of the card's width. */
+  --unit: 1cqw;
+  position: relative;
+  display: grid;
+  aspect-ratio: 5 / 7;
+  border-radius: calc(4 * var(--unit));
+  overflow: hidden;
+  color: var(--chalk);
+  background: var(--ink);
+  box-shadow:
+    0 0 0 1px rgb(23 18 15 / 45%),
+    0 1.5rem 3rem -0.75rem rgb(23 18 15 / 60%);
+  will-change: transform;
+}
+
+.player-foil,
+.player-print,
+.player-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Keeps the print from blending with anything outside the card. */
+.player-foil {
+  isolation: isolate;
+  background: var(--chalk);
+}
+
+.player-spectrum {
+  position: absolute;
+  inset: -40%;
+  background: repeating-linear-gradient(
+    102deg,
+    #fffaf0 0%,
+    #ffd98a 5%,
+    #ff9d5c 9%,
+    #ffe7b8 13%,
+    #ffffff 16%,
+    #dcfaf0 20%,
+    #bdf2e6 23%,
+    #f4ffd2 27%,
+    #ffffff 30%,
+    #ffc56b 35%,
+    #fffaf0 40%
+  );
+}
+
+.player-streak {
+  position: absolute;
+  inset: -20% 0;
+  background: linear-gradient(
+    102deg,
+    transparent 36%,
+    rgb(255 255 255 / 85%) 47%,
+    #ffffff 50%,
+    rgb(255 255 255 / 85%) 53%,
+    transparent 64%
+  );
+}
+
+/* Multiply works like ink on foil: white stays shiny and dark ink covers it. */
+.player-print {
+  mix-blend-mode: multiply;
+}
+
+.player-print::after {
+  position: absolute;
+  inset: 0;
+  border: calc(3 * var(--unit)) solid #ffffff;
+  border-radius: inherit;
+  content: '';
+}
+
+.player-art {
+  inset: calc(3 * var(--unit));
+  border-radius: calc(1.5 * var(--unit));
+  background: var(--ink);
+}
+
+.player-slants {
+  position: absolute;
+  inset: 0 -20%;
+  /* Fine lines catch the light, like the etching on a foil card. */
+  background:
+    repeating-linear-gradient(90deg, rgb(23 18 15 / 20%) 0 calc(0.3 * var(--unit)), transparent calc(0.3 * var(--unit)) calc(1.2 * var(--unit))),
+    linear-gradient(
+      90deg,
+      var(--blaze) 0 36%,
+      var(--ink) 36% 39%,
+      var(--blaze) 39% 74%,
+      #ffffff 74% 79%,
+      transparent 79%
+    ),
+    repeating-linear-gradient(90deg, #ffffff 0 calc(0.4 * var(--unit)), var(--ink) calc(0.4 * var(--unit)) calc(1.6 * var(--unit)));
+  transform: skewX(-12deg);
+}
+
+.player-year {
+  position: absolute;
+  top: calc(12.5 * var(--unit));
+  left: calc(10 * var(--unit));
+  color: #ffffff;
+  font-size: calc(61 * var(--unit));
+  font-style: italic;
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  text-shadow: calc(2 * var(--unit)) calc(2 * var(--unit)) 0 var(--ink);
+}
+
+.player-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: calc(3 * var(--unit));
+  border-radius: calc(1.5 * var(--unit));
+  overflow: hidden;
+}
+
+.player-text p,
+.player-stats {
+  margin: 0;
+}
+
+.player-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin: calc(3 * var(--unit)) calc(4 * var(--unit)) 0;
+}
+
+.player-season,
+.player-result,
+.player-position {
+  width: fit-content;
+  padding: 0.3em 0.8em;
+  font-size: max(13px, calc(4.4 * var(--unit)));
+  font-style: italic;
+  font-stretch: 75%;
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+  transform: skewX(-12deg);
+}
+
+/* Only the panel should slant. The letters are already italic. */
+.player-season span,
+.player-result span,
+.player-position span {
+  display: block;
+  transform: skewX(12deg);
+}
+
+.player-season {
+  background: var(--ink);
+}
+
+.player-result {
+  color: var(--ink);
+  background: var(--chalk);
+}
+
+/* Plain ink without any foil, so nothing shines through behind small text. */
+.player-who,
+.player-record {
+  padding-inline: calc(4 * var(--unit));
+  background: var(--ink);
+}
+
+.player-who {
+  margin-top: auto;
+  padding-top: calc(3.5 * var(--unit));
+}
+
+.player-name {
+  /* A letter is about half as wide as it is tall in this font. */
+  margin: 0;
+  font-size: max(13px, min(calc(12.5 * var(--unit)), 160 * var(--unit) / var(--fit)));
+  font-style: italic;
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.player-who .player-position {
+  margin-top: calc(2.5 * var(--unit));
+  color: var(--ink);
+  background: var(--blaze);
+}
+
+.player-stats {
+  padding-top: calc(1.5 * var(--unit));
+  font-size: max(13px, calc(4.2 * var(--unit)));
+  line-height: 1.2;
+}
+
+.player-stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: calc(0.8 * var(--unit));
+  border-bottom: 1px solid rgb(255 243 228 / 22%);
+}
+
+.player-stats dt {
+  font-weight: 500;
+}
+
+.player-stats dd {
+  margin: 0;
+  font-weight: 800;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.player-signature {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding-block: calc(2.2 * var(--unit)) calc(3 * var(--unit));
+  font-size: max(13px, calc(4.2 * var(--unit)));
+  font-weight: 500;
+}
+
+.player-signature strong {
+  font-style: italic;
+  font-stretch: 75%;
+  font-weight: 900;
+}
+
+/* Faint enough that the text under it stays easy to read. */
+.player-glare {
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 12%), transparent 70%);
+  pointer-events: none;
+}
+
+@media (min-width: 60rem) {
+  /* Wide enough for the buttons to sit beside the card instead of under it. */
+  .player {
+    padding-block: 3rem;
+  }
+
+  .player-stage {
+    width: min(100%, (100svh - 6rem) * 5 / 7);
+  }
+}
+
+/* A phone on its side gets the card on its side too: art left, stats right. */
+@media (orientation: landscape) and (max-height: 32rem) {
+  .player {
+    padding: 1.25rem 11.5rem 1.25rem 1.25rem;
+  }
+
+  .player-stage {
+    width: min(100%, (100svh - 2.5rem) * 7 / 5);
+    min-width: min(100%, 20rem);
+  }
+
+  .player-card {
+    --unit: 0.66cqw;
+    aspect-ratio: 7 / 5;
+  }
+
+  .player-text {
+    display: grid;
+    grid-template: auto 1fr / 1fr 1fr;
+  }
+
+  .player-who {
+    padding-bottom: calc(4 * var(--unit));
+  }
+
+  .player-record {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    grid-area: 1 / 2 / -1 / 3;
+  }
+
+  .player-slants {
+    right: 28%;
+  }
+
+  .player-stats {
+    font-size: max(13px, calc(4.6 * var(--unit)));
+    line-height: 1.5;
+  }
+}
