@@ -11,7 +11,18 @@ export type StoryCard = {
   facts: { label: string; value: string }[]
 }
 
-export type Card = StoryCard
+export type PlayerCard = {
+  id: string
+  kind: 'player'
+  season: number
+  name: string
+  position: string
+  result: string
+  stats: { label: string; value: string }[]
+  signature: string
+}
+
+export type Card = StoryCard | PlayerCard
 
 export type Recap = {
   season: number
