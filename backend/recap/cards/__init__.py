@@ -4,11 +4,17 @@ Each function takes the season and returns one card, or None when its joke
 wouldn't be true for this season.
 """
 
-from recap.cards import opening
+from recap.cards import decisions, opening
 
 CARDS = [
     opening.behavior,
     opening.best_offense,
+    decisions.draft_steal,
+    decisions.pickup_addict,
+    decisions.late_night_pickup,
+    decisions.one_that_got_away,
+    decisions.worst_starter,
+    decisions.toxic_relationship,
 ]
 
 

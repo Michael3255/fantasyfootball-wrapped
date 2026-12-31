@@ -2,7 +2,7 @@
 
 An animated, swipeable recap of an ESPN fantasy football season.
 
-> **Status:** early setup. The title card and the first two recap cards work, with real numbers from a downloaded season. More cards are on the way.
+> **Status:** early setup. The deck and the first eight recap cards work, with real numbers from a downloaded season. More cards are on the way.
 
 ## Stack
 

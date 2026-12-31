@@ -12,7 +12,7 @@
   display: grid;
   gap: 0.35em;
   margin-block: auto;
-  font-size: clamp(2rem, min(11vw, 9svh), 5.5rem);
+  font-size: calc(clamp(2rem, min(11vw, 9svh), 5.5rem) * var(--scale));
   font-style: italic;
   font-stretch: 62%;
   font-weight: 900;
@@ -23,7 +23,8 @@
 }
 
 .beat {
-  max-width: 22ch;
+  /* Smaller type gets longer lines, so the block keeps its width. */
+  max-width: calc(22ch / var(--scale));
   margin: 0;
 }
 
