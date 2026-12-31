@@ -31,7 +31,7 @@ class Command(BaseCommand):
         parser.add_argument(
             "--output-folder",
             type=Path,
-            default=settings.BASE_DIR.parent / "data",
+            default=settings.DATA_FOLDER,
             help="Where to save the season. Git ignores the default folder.",
         )
 

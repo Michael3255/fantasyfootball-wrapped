@@ -26,6 +26,9 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
 ]
 
+# Where download_season saves a season. Git ignores this folder.
+DATA_FOLDER = BASE_DIR.parent / "data"
+
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
 

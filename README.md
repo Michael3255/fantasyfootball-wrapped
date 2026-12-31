@@ -2,14 +2,14 @@
 
 An animated, swipeable recap of an ESPN fantasy football season.
 
-> **Status:** early setup. The app opens on an animated title card that shows whether the backend is running. There is no recap to see yet.
+> **Status:** early setup. The title card and the first two recap cards work, with real numbers from a downloaded season. More cards are on the way.
 
 ## Stack
 
 - **Frontend:** React, Motion, Vite and TypeScript
 - **Backend:** Python, Django and Django REST Framework
 
-The plan is for the backend to fetch a season from ESPN, work out the stats, then send the frontend one finished recap.
+The backend reads a season downloaded from ESPN, works out the stats and writes the cards. The frontend shows them.
 
 ## Project layout
 
@@ -43,7 +43,7 @@ npm install
 npm run dev
 ```
 
-Then open <http://localhost:5173>. The card turns orange when the backend answers.
+Then open <http://localhost:5173>. The card turns orange when your recap is ready. If there is no saved season yet, [download one](docs/espn-data.md) first.
 
 ## Check the backend
 
