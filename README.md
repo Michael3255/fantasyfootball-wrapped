@@ -2,21 +2,21 @@
 
 An animated, swipeable recap of an ESPN fantasy football season.
 
-> **Status:** early setup. The backend runs and answers a health check. There is no recap to see yet.
+> **Status:** early setup. The app opens on an animated title card that shows whether the backend is running. There is no recap to see yet.
 
-## Planned stack
+## Stack
 
 - **Frontend:** React, Motion, Vite and TypeScript
-- **Backend:** Django REST Framework
+- **Backend:** Python, Django and Django REST Framework
 
-The backend will fetch a season from ESPN, work out the stats and send the frontend one finished recap.
+The plan is for the backend to fetch a season from ESPN, work out the stats, then send the frontend one finished recap.
 
 ## Project layout
 
 | Path | What it holds |
 | --- | --- |
 | `backend/` | The Django API |
-| `frontend/` | The React app (coming next) |
+| `frontend/` | The React app |
 | `docs/decisions.md` | Why the project is built the way it is |
 | `CONTRIBUTING.md` | How a change goes from idea to `main` |
 
@@ -32,6 +32,18 @@ uv run --env-file .env manage.py runserver
 
 Then open <http://localhost:8000/api/health/>. It should answer `{"status":"ok"}`.
 
+## Run the frontend
+
+You need [Node.js](https://nodejs.org/) 24.15 or newer, or 26. Keep the backend running and open a second terminal:
+
+```sh
+cd frontend
+npm install
+npm run dev
+```
+
+Then open <http://localhost:5173>. The card turns orange when the backend answers.
+
 ## Check the backend
 
 Run these from `backend/`. GitHub runs the same checks on every pull request.
@@ -40,4 +52,14 @@ Run these from `backend/`. GitHub runs the same checks on every pull request.
 uv run ruff check .
 uv run ruff format --check .
 uv run pytest
+```
+
+## Check the frontend
+
+Run these from `frontend/`. GitHub runs these on every pull request too.
+
+```sh
+npm run lint
+npm test
+npm run build
 ```
