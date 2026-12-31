@@ -16,7 +16,7 @@
 
 ## Rules
 
-- **No secrets in Git.** ESPN's `espn_s2` and `SWID` cookies work like a password. Keep them, and the league ID, in `.env`, which Git ignores.
+- **No secrets in Git.** ESPN's `espn_s2` and `SWID` cookies work like a password. Keep them, and the league ID, in `backend/.env.espn`, which Git ignores.
 - **No league data in Git.** Real names, team names and scores belong to the people in the league.
 - **No made-up data.** If ESPN can't be reached, stop and fix that instead of showing invented results.
 - **Record big choices** in `docs/decisions.md`.

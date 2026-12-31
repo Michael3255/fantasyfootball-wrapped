@@ -18,6 +18,7 @@ The backend will fetch a season from ESPN, work out the stats and send the front
 | `backend/` | The Django API |
 | `frontend/` | The React app (coming next) |
 | `docs/decisions.md` | Why the project is built the way it is |
+| `docs/espn-data.md` | How to download your season from ESPN |
 | `CONTRIBUTING.md` | How a change goes from idea to `main` |
 
 ## Run the backend
