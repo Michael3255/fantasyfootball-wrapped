@@ -2,6 +2,16 @@
 
 Each entry says what was chosen, why, and what it costs. Newest first.
 
+## 2026-12-31: Use Django 5.2 instead of 6.1
+
+- **Why:** 5.2 is a long-term support release, with security fixes until April 2028. Support for 6.1 ends in December 2027.
+- **Cost:** no access to features added in 6.0 and 6.1.
+
+## 2026-12-31: Leave out Django's login system
+
+- **Why:** the API has no user accounts, so it needs fewer packages and settings.
+- **Cost:** no Django admin site unless it is added back.
+
 ## 2026-12-31: Use ESPN for league data
 
 - **Why:** Sleeper released its own season recap in December 2026.
